@@ -1,0 +1,17 @@
+build/
+xcelium.d/
+INCA_libs/
+xrun.*
+cov_work/
+csrc/
+simv*
+*.vdb/
+DVEfiles/
+verdi*
+novas*
+waves.*
+*.log
+*.key
+*.history
+__pycache__/
+runs/

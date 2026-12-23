@@ -1,0 +1,5 @@
+# BLOCK  TEST ("-" for a plain bench)  SEEDS  [plusargs ...]
+# Add a line when a bench passes for the first time, and never remove one.
+# reg64  -                1
+# fifo   fifo_rand_test   3
+# rob    rob_rand_test    3   +n=6000

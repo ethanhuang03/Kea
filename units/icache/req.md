@@ -1,0 +1,9 @@
+# Requirements: icache
+ 
+Spec: Lab 4.2 page; specification: Parameters. Bench: tb_icache.
+ 
+One behaviour per row, visible at the ports, and it must be able to fail. No empty cell in the last column.
+ 
+| ID | Requirement | From | Checked by |
+| --- | --- | --- | --- |
+| IC-1 |  |  |  |
