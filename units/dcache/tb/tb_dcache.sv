@@ -1,28 +1,13 @@
-// Bench for dcache. TODO: declare the DUT's signals, drive them, compare with a model.
+// Top of the D-cache bench.
 module tb_dcache;
-  logic clk = 0, rst_n = 0;
-  always #5 clk = ~clk;
-  initial begin repeat (3) @(posedge clk); rst_n <= 1; end
- 
-  int errors = 0, checks = 0;
-  task automatic check(string what, logic [63:0] got, logic [63:0] exp);
-    checks++;
-    if (got !== exp) begin
-      errors++;
-      if (errors < 20) $display("[%0t] ERROR %s: got %h, expected %h", $time, what, got, exp);
-    end
-  endtask
- 
-  // TODO: dcache dut (.*);
- 
-  initial begin
-    wait (rst_n);
-    // TODO: stimulus
-    $display("tb_dcache: %0d checks, %0d errors", checks, errors);
-    if (errors == 0 && checks > 0) $display("TEST PASSED"); else $display("TEST FAILED");
-    $finish;
-  end
- 
-  initial if ($test$plusargs("waves")) begin $dumpfile("waves.vcd"); $dumpvars(0, tb_dcache); end
-  initial begin #10ms; $display("ERROR timeout"); $finish; end
+
+  // TODO 1: Clock, reset, and NB = CFG_NBDC (chooses the cache, Phase 7).
+
+  // TODO 2: The interfaces dc_if and axi_if, an axi_checker, the AXI structs.
+
+  // TODO 3: The DUT: dcache, or with NB dcache_nb (same ports) in a generate if.
+
+  // TODO 4: Connect the structs to the interface. axi_p2s does exactly this: use it.
+
+  // TODO 5: Config database entries "dc_vif" and "axi_vif", run_test("dc_rand_test").
 endmodule

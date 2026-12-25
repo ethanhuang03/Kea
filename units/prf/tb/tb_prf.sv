@@ -1,28 +1,28 @@
-// Bench for prf. TODO: declare the DUT's signals, drive them, compare with a model.
+// Bench for prf with 8 read and 4 write ports, against an array model. Practises: arrays of ports, automatic
+// variables in loops, do-while.
 module tb_prf;
-  logic clk = 0, rst_n = 0;
+  import cpu_pkg::*;
+  import ooo_pkg::*;
+  logic clk = 0;
   always #5 clk = ~clk;
-  initial begin repeat (3) @(posedge clk); rst_n <= 1; end
- 
-  int errors = 0, checks = 0;
-  task automatic check(string what, logic [63:0] got, logic [63:0] exp);
-    checks++;
-    if (got !== exp) begin
-      errors++;
-      if (errors < 20) $display("[%0t] ERROR %s: got %h, expected %h", $time, what, got, exp);
-    end
-  endtask
- 
-  // TODO: prf dut (.*);
- 
+
+  // TODO 1: The port arrays (ra, rd, we, wa, wd) and the DUT with NR = 8, NW = 4.
+
+  // TODO 2: The model: an array of xlen_t. Counters for checks, errors and write-through hits.
+
   initial begin
-    wait (rst_n);
-    // TODO: stimulus
-    $display("tb_prf: %0d checks, %0d errors", checks, errors);
-    if (errors == 0 && checks > 0) $display("TEST PASSED"); else $display("TEST FAILED");
+    // TODO 3: Write every register once through port 0, so that the model has no unknown entries.
+
+    // TODO 4: 50,000 random cycles.
+    // - Up to four writes, with different numbers (redraw a duplicate). Eight random reads; often read a
+    //   number written right now.
+    // - After #1 compare every read port: p0 is 0, a register written in this cycle gives the new value,
+    //   else the model's.
+    // - After the clock edge copy the writes into the model.
+
+    // TODO 5: Print the number of reads and of write-through hits (0 hits means the bench missed the point),
+    //   then PASS or FAIL.
+
     $finish;
   end
- 
-  initial if ($test$plusargs("waves")) begin $dumpfile("waves.vcd"); $dumpvars(0, tb_prf); end
-  initial begin #10ms; $display("ERROR timeout"); $finish; end
 endmodule

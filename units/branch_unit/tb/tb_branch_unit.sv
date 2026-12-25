@@ -1,28 +1,28 @@
-// Bench for branch_unit. TODO: declare the DUT's signals, drive them, compare with a model.
+// Bench for branch_unit against a reference written differently. Boundary values on every condition. Practises:
+// tasks that build a struct, foreach over constants, wide $sformatf messages.
 module tb_branch_unit;
-  logic clk = 0, rst_n = 0;
-  always #5 clk = ~clk;
-  initial begin repeat (3) @(posedge clk); rst_n <= 1; end
- 
-  int errors = 0, checks = 0;
-  task automatic check(string what, logic [63:0] got, logic [63:0] exp);
-    checks++;
-    if (got !== exp) begin
-      errors++;
-      if (errors < 20) $display("[%0t] ERROR %s: got %h, expected %h", $time, what, got, exp);
-    end
-  endtask
- 
-  // TODO: branch_unit dut (.*);
- 
+  import cpu_pkg::*;
+  import ooo_pkg::*;
+
+  // TODO 1: The uop u, the operands, the outputs, and the DUT.
+
+  // TODO 2: Six boundary values and two counters.
+
+  // TODO 3: task check(f3, jal, jalr): compute taken, target and next PC yourself, wait #1, compare all four
+  //   outputs, and print everything you need for debugging on a mismatch.
+
+  // TODO 4: task run(f3, jal, jalr): fill u with a random word-aligned pc and a random even immediate, then
+  //   call check three times: with pred_npc = pc + 4, = the target, and = random. So both "predicted right"
+  //   and "wrong" happen.
+
   initial begin
-    wait (rst_n);
-    // TODO: stimulus
-    $display("tb_branch_unit: %0d checks, %0d errors", checks, errors);
-    if (errors == 0 && checks > 0) $display("TEST PASSED"); else $display("TEST FAILED");
+    // TODO 5: All pairs of boundary values with all six conditions.
+
+    // TODO 6: 20,000 random rounds: all conditions (operands equal a quarter of the time), JAL, and JALR
+    //   with an odd base address.
+
+    // TODO 7: Print the counts, PASS or FAIL.
+
     $finish;
   end
- 
-  initial if ($test$plusargs("waves")) begin $dumpfile("waves.vcd"); $dumpvars(0, tb_branch_unit); end
-  initial begin #10ms; $display("ERROR timeout"); $finish; end
 endmodule

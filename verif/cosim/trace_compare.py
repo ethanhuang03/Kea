@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Compare a Kea commit trace with a Spike --log-commits log.
- 
+
 Kea line:  <pc> <instr> [x<rd> <value>]
 Spike line:    core   0: 3 0x<pc> (0x<instr>) [x<rd> 0x<value>] [mem ...]
 Spike lines before the first pc >= 0x80000000 (its boot ROM) are skipped. Comparison stops when the
 Kea trace ends (the testbench stops at the tohost store)."""
 import re, sys
- 
+
 SPIKE_RE = re.compile(r"core\s+\d+:\s+\d+\s+0x([0-9a-f]+)\s+\(0x([0-9a-f]+)\)(.*)")
 REG_RE = re.compile(r"\b([xf])\s*(\d+)\s+0x([0-9a-f]+)")   # f registers are numbered 32 to 63 here
- 
- 
+
+
 def spike_records(path):
     booted = False
     for line in open(path, errors="replace"):
@@ -27,8 +27,8 @@ def spike_records(path):
         if wr and wr[0] == 0:
             wr = None
         yield pc, instr, wr
- 
- 
+
+
 def kea_records(path):
     for line in open(path):
         f = line.split()
@@ -38,14 +38,14 @@ def kea_records(path):
         if wr and wr[0] == 0:
             wr = None
         yield int(f[0], 16), int(f[1], 16), wr
- 
- 
+
+
 def fmt(r):
     pc, ins, wr = r
     s = f"{pc:016x} {ins:08x}"
     return s + (f" {'xf'[wr[0] // 32]}{wr[0] % 32}={wr[1]:016x}" if wr else "")
- 
- 
+
+
 def main(kpath, spath, tail=0, pc_only=False):
     """tail: number of extra core commits allowed after Spike's log ends (an OoO core
     keeps committing for a few cycles after the tohost store until it drains)."""
@@ -72,7 +72,7 @@ def main(kpath, spath, tail=0, pc_only=False):
         n += 1
     print(f"TRACE MATCH ({n} instructions)")
     return 0
- 
- 
+
+
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0, "pc" in sys.argv[4:]))

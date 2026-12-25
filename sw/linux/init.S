@@ -1,4 +1,4 @@
-# Kea Phase 5 : the whole of userspace. A static, libc-free /init that proves the kernel
+# Kea Phase 5: the whole of userspace. A static, libc-free /init that proves the kernel
 # reached user mode: it prints a line through write(2) to the console, then idles in user mode.
     .globl _start
     .text

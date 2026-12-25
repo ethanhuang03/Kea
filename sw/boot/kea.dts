@@ -1,0 +1,74 @@
+// Kea SoC device tree (Phase 5). Matches the memory map in the spec page.
+/dts-v1/;
+/ {
+  #address-cells = <2>;
+  #size-cells = <2>;
+  compatible = "kea,soc";
+  model = "kea";
+
+  chosen {
+    bootargs = "earlycon=sbi console=ttyS0,115200 loglevel=8";
+    stdout-path = &uart0;
+  };
+
+  cpus {
+    #address-cells = <1>;
+    #size-cells = <0>;
+    timebase-frequency = <1000000>;          // mtime ticks at 1 MHz (CLINT prescaler)
+    cpu0: cpu@0 {
+      device_type = "cpu";
+      reg = <0>;
+      status = "okay";
+      compatible = "riscv";
+      riscv,isa = "rv64ima_zicsr_zifencei";
+      riscv,isa-base = "rv64i";
+      riscv,isa-extensions = "i", "m", "a", "zicsr", "zifencei";
+      mmu-type = "riscv,sv39";
+      clock-frequency = <100000000>;
+      cpu0_intc: interrupt-controller {
+        #interrupt-cells = <1>;
+        interrupt-controller;
+        compatible = "riscv,cpu-intc";
+      };
+    };
+  };
+
+  memory@80000000 {
+    device_type = "memory";
+    reg = <0x0 0x80000000 0x0 0x8000000>;
+  };
+
+  soc {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    compatible = "simple-bus";
+    ranges;
+
+    clint@2000000 {
+      compatible = "sifive,clint0", "riscv,clint0";
+      reg = <0x0 0x2000000 0x0 0x10000>;
+      interrupts-extended = <&cpu0_intc 3>, <&cpu0_intc 7>;
+    };
+
+    plic: interrupt-controller@c000000 {
+      compatible = "sifive,plic-1.0.0", "riscv,plic0";
+      reg = <0x0 0xc000000 0x0 0x4000000>;
+      #address-cells = <0>;
+      #interrupt-cells = <1>;
+      interrupt-controller;
+      interrupts-extended = <&cpu0_intc 11>, <&cpu0_intc 9>;
+      riscv,ndev = <31>;
+    };
+
+    uart0: serial@10000000 {
+      compatible = "ns16550a";
+      reg = <0x0 0x10000000 0x0 0x1000>;
+      clock-frequency = <1843200>;          // divisor 1 at 115200 baud: 16 clocks per bit
+      current-speed = <115200>;
+      reg-shift = <0>;
+      reg-io-width = <1>;
+      interrupt-parent = <&plic>;
+      interrupts = <1>;
+    };
+  };
+};

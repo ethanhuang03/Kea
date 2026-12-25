@@ -1,5 +1,53 @@
 # BLOCK  TEST ("-" for a plain bench)  SEEDS  [plusargs ...]
-# Add a line when a bench passes for the first time, and never remove one.
-# reg64  -                1
-# fifo   fifo_rand_test   3
-# rob    rob_rand_test    3   +n=6000
+# Take away the # when a bench passes for the first time, and keep it in from then on.
+# --- Phase 0
+# imm_gen         -                    1
+# alu             -                    1
+# sat_ffs         -                    1
+# l2              -                    1
+# fifo            fifo_smoke_test      3
+# fifo            fifo_rand_test       3
+# fifo            fifo_b2b_test        3
+# fifo            fifo_full_test       3
+# fifo            fifo_flush_test      3
+# --- Phase 1
+# muldiv          -                    1
+# prf             -                    1
+# branch_unit     -                    1
+# --- Phase 3
+# frontend        -                    1
+# decoder         -                    1  +vec=build/dec_i.vec
+# rename          -                    1
+# issue_queue     -                    1
+# rob_uvm         rob_rand_test        3
+# rob_uvm         rob_branch_test      3
+# rob_uvm         rob_full_test        3
+# rob_uvm         rob_priv_test        3
+# lsu             -                    1
+# --- Phase 4
+# (the AXI checker has its own command: make rules)
+# axi_xbar_uvm    xbar_rand_test       3
+# axi_xbar_uvm    xbar_hot_test        3
+# axi_xbar_uvm    xbar_slow_test       3
+# icache          -                    1
+# dcache          dc_rand_test         3
+# (build these programs once: make progs BLOCK=cpu SUITE=bare)
+# cpu_uvm         cpu_prog_test        1  PROG=bare-sort
+# cpu_uvm         cpu_prog_test        1  PROG=bare-kernels
+# cpu_uvm         cpu_prog_test        1  PROG=bare-fencei
+# --- Phase 5
+# (build this program once: make progs BLOCK=core SUITE=irq)
+# cpu_uvm         cpu_irq_test         3  PROG=bare-irq +irq_gap=400
+# csr             -                    1
+# mmu             -                    1
+# axil_fabric     -                    1
+# periph_uvm      periph_reg_test      3
+# periph_uvm      periph_plic_test     3
+# periph_uvm      periph_uart_test     3
+# periph_uvm      periph_irq_test      3
+# spi_gpio        -                    1
+# --- Phases 6 and 7
+# fpu             -                    1  +n=20000
+# fpu             -                    1  +n=10000 +kills
+# decoder         -                    1  +vec=build/dec_f.vec
+# rvc_expand      -                    1

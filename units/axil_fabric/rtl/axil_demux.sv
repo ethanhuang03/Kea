@@ -1,16 +1,27 @@
-// axil_demux: Lab 5.4. The ports are the ones on the lab page; everything inside is yours.
+// AXI4-Lite demux: one master, N slaves chosen by address. The master holds its address until the answer, so no
+// state is needed for routing. Addresses without a slave get DECERR. Practises: unpacked struct arrays, a loop
+// as a decoder.
+`default_nettype none
 module axil_demux
   import axi_pkg::*;
 #(
   parameter int N = 4,
-  parameter logic [31:0] BASE [N] = '{32'h0000_1000, 32'h0200_0000, 32'h0C00_0000, 32'h1000_0000},
-  parameter logic [31:0] MASK [N] = '{32'hFFFF_F000, 32'hFFFF_0000, 32'hFC00_0000, 32'hFFFF_F000}
+  parameter logic [31:0] BASE [N] = '{default: '0},
+  parameter logic [31:0] MASK [N] = '{default: '1}
 ) (
-  input  logic       clk, rst_n,
+  input  logic       clk,
+  input  logic       rst_n,
   input  axil_req_t  s_req,
   output axil_resp_t s_resp,
   output axil_req_t  m_req  [N],
   input  axil_resp_t m_resp [N]
 );
-  // TODO
+
+  // TODO 1: function sel(address): the slave's number, or N. The select for writes and for reads.
+
+  // TODO 2: The error responder: eb and er say that an error answer is due.
+
+  // TODO 3: The routing: every slave sees the request, but valid and ready only if it is selected. The answers
+  //   of the selected slave go back.
 endmodule
+`default_nettype wire
