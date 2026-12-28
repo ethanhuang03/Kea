@@ -1,6 +1,6 @@
 # Kea
 
-**Kea Executes Ahead**: a 2-wide out-of-order RV64 CPU and SoC, designed in SystemVerilog and verified with UVM, all written by hand.
+**Kea Executes Ahead**: a 2-wide out-of-order RV64 CPU and SoC, designed in SystemVerilog and verified with UVM, all written by hand. Documentation and boilerplate code by Claude.
 
 Work in progress. The list below is what the design is built toward, not what it does today.
 
