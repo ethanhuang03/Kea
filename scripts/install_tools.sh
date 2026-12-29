@@ -73,7 +73,7 @@ spike_part() {
     git -C "$B/spike" submodule update -q --init --recursive
     mkdir -p "$B/spike/build"
     echo "building Spike, this takes a while"
-    (cd "$B/spike/build" && ../configure --prefix="$RV" CFLAGS=-O2 CXXFLAGS=-O2 && make -j"$J" spike && strip spike) > spike.log 2>&1 || die "Spike did not build, see $RV/spike.log"
+    (cd "$B/spike/build" && ../configure --prefix="$RV" CFLAGS=-O2 CXXFLAGS="-O2 -Wno-error" && make -j"$J" spike && strip spike) > spike.log 2>&1 || die "Spike did not build, see $RV/spike.log"
     cp "$B/spike/build/spike" bin/spike
     rm -f spike.log
   fi
