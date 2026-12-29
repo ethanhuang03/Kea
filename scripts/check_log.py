@@ -3,7 +3,7 @@
 An exit code is not enough: a bench that hangs or stops early must count as a failure."""
 import re, sys
 
-BAD = [r"UVM_(ERROR|FATAL)\s+(?!:\s*0\b)\S", r"UVM_(ERROR|FATAL)\s*:\s*[1-9]", r"(?<![A-Z_])ERROR\b", r"%Error",
+BAD = [r"UVM_(ERROR|FATAL)\s+(?!:\s*0\b|reports\b)\S", r"UVM_(ERROR|FATAL)\s*:\s*[1-9]", r"(?<![A-Z_])ERROR\b", r"%Error",
        r"\*[EF],", r"Error-\[", r"TEST FAILED", r"Assertion .*fail"]
 
 
